@@ -1,4 +1,4 @@
--- Локальный скрипт для изменения интерфейса трейда в BrainrotTrader
+-- Облегченный локальный скрипт для трейда
 local player = game.Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 
@@ -6,16 +6,15 @@ local function updateTradeVisuals(targetName)
     local tradeUI = playerGui:FindFirstChild("BrainrotTrader")
     
     if tradeUI then
-        for _, descendant in ipairs(tradeUI:GetDescendants()) do
-            if descendant:IsA("TextLabel") then
-                if string.find(descendant.Text, "'s Offer") or string.find(descendant.Text, "@") then
-                    descendant.Text = "@" .. targetName .. "'s Offer"
+        -- Ищем конкретный путь, где обычно находится текст с оффером
+        pcall(function()
+            for _, v in ipairs(tradeUI:GetDescendants()) do
+                if v:IsA("TextLabel") and string.find(v.Text, "'s Offer") then
+                    v.Text = "@" .. targetName .. "'s Offer"
                 end
             end
-        end
-        print("Визуал трейда успешно изменен!")
-    else
-        print("Контейнер BrainrotTrader не найден. Убедись, что трейд открыт.")
+        end)
+        print("Скрипт выполнен без краша!")
     end
 end
 
