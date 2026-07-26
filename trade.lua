@@ -3,12 +3,18 @@ local playerGui = player:WaitForChild("PlayerGui")
 local tradeUI = playerGui:FindFirstChild("BrainrotTrader")
 
 if tradeUI then
+    print("=== ПОИСК ВСЕХ ТЕКСТОВ В ТРЕЙДЕ ===")
     for _, v in ipairs(tradeUI:GetDescendants()) do
-        if v:IsA("TextLabel") and v.Text and string.find(v.Text, "'s Offer") then
-            v.Text = "@TestUser123's Offer"
+        if v:IsA("TextLabel") and v.Text and v.Text ~= "" then
+            -- Выводим имя объекта и его текст
+            print(v.Name, "-->", v.Text)
+            
+            -- Если видим знак @ или оффер, пробуем сразу подменить
+            if string.find(v.Text, "@") then
+                print("Найден похожий ник: " .. v.Text)
+                v.Text = "@TestUser123's Offer"
+            end
         end
     end
-    print("Ник успешно заменен!")
-else
-    print("Окно трейда не найдено.")
+    print("=== КОНЕЦ ПОИСКА ===")
 end
